@@ -37,5 +37,5 @@ Feel free to redact any names in the text that you do not want to share, but in 
 |`/rest/networking/resources`| Network Resources (requires Network Module or Portal)|
 |`/rest/profiles/ns/0/files`| Node Server Profile File List|
 |`/rest/profiles/download/core` | **(.ZIP file)** Core Family profile files|
-|`/profiles/files` | Core Family full file list |
-|`/profiles/family/#/files` | Core Family # file list |
+|`/rest/profiles/files` | Core Family full file list |
+|`/rest/profiles/family/#/files` | Core Family # file list |
