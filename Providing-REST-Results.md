@@ -6,6 +6,19 @@ The REST XML results can be obtained by visiting the link provided using any bro
 
 Advanced users can also download the files using `curl` or `wget`.
 
+#### Standalone Module Use
+
+Sometimes it's easier to narrow down errors with loading by just running the python module. From any system with Python 3.10 installed (includes just running it inside the Home Assistant container), the following commands will dump the debug log, and output your node information to `.json` files in a directory called `.output/`:
+
+```shell
+# If running in the Home Assistant container, skip this step:
+python3 -m pip install pyisyox
+
+# Connect to ISY and output details, replace base URL as needed for ISY994, eisy, or IP address
+# -v switches to verbose mode, -h will print the full usage info
+python3 -m pyisyox http://polisy.local:8080 admin "password" -o
+```
+
 ### Sanitizing Information
 
 Feel free to redact any names in the text that you do not want to share, but in general, I have found that there is no overly-sensitive personal information in these files by their nature, and I do not use them for anything other than troubleshooting. The only file which I have found which I will always ask to redact is the `/config` endpoint, since this has your GPS location data included.
