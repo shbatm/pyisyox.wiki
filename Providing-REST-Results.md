@@ -2,13 +2,13 @@ This module makes extensive use of the REST interface to communicate with the IS
 
 ### Obtaining Results
 
-The REST XML results can be obtained by visiting the link provided using any browser, entering your login information, and saving the results as an `.xml` file.
+**The REST XML results can be obtained by visiting the link provided using any browser, entering your login information, and saving the results as an `.xml` file.**
 
 Advanced users can also download the files using `curl` or `wget`.
 
 #### Standalone Module Use
 
-Sometimes it's easier to narrow down errors with loading by just running the python module. From any system with Python >= 3.10 installed (includes just running it inside the Home Assistant container), the following commands will dump the debug log, and output your node information to `.json` files in a directory called `.output/`:
+Sometimes it's easier to narrow down errors with loading by just running the python module. From any system with Python >= 3.10 installed (includes just running it inside the Home Assistant container), the following commands will dump the debug log, and output your node information to `.yaml` files in a directory called `.output/`:
 
 ```shell
 # If running in the Home Assistant container, skip this step:
