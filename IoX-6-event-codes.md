@@ -52,21 +52,6 @@ Observed sequence on an Insteon backlight write: `WH` → `WD`; a separate prope
 
 UDI's reference doc lists eight `_28` Profile change actions (`1`–`8`: profile / editor / nodedef / linkdef updated/deleted) alongside the four active Matter (`UYM`) actions. The Profile actions have been **placeholders in `UDEvents.h` since December 2024** and no firmware path fires them — consumers must not subscribe to `_28` expecting profile-change notifications. Profile DB mutations via `/rest/profiles/.../update`, `/move`, or startup migration are silent (the per-node `_3 NI` event is the only nodedef-related notification today). We'd like either a firmware path that fires them, or the wire definitions removed so they stop misleading integrators.
 
-### `family.xsd` is stale when fetched from the eisy
-
-Not an event code, but related — `family.xsd` documents node families `0`–`9` only. IoX 6 uses more:
-
-| id | family | source |
-|---|---|---|
-| 0–9 | Core / Insteon / UPB / RCS / Z-Wave / Auto / Generic / UDI / Brultech / NCD | `family.xsd` |
-| 10 | Node Server (PG3 plugins) | observed; PyISY 3.x |
-| 12 | Z-Matter radio acting as a **Z-Wave** controller | observed (eisy) |
-| 13 | Folder | observed (eisy) |
-| 14 | Z-Matter ZigBee? | observed (eisy); unconfirmed name |
-| 15 | Z-Matter radio acting as a **Matter / Thread** controller | observed (eisy) |
-
-pyisyox's `NodeFamily` enum carries 10–15 based on observation. An updated `family.xsd` (and any others we missed) would let consumers stop guessing.
-
 ---
 
 ## How to add to this log
